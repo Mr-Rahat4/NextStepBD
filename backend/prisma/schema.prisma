@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String        @id @db.Uuid
+  email        String        @unique
+  fullName     String
+  role         Role          @default(STUDENT)
+  cvPath       String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  applications Application[]
+  company      Company?
+}
+
+model Company {
+  id            String        @id @default(uuid()) @db.Uuid
+  userId        String        @unique @db.Uuid
+  name          String
+  description   String?
+  website       String?
+  location      String?
+  verified      Boolean       @default(false)
+  createdAt     DateTime      @default(now())
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  opportunities Opportunity[]
+}
+
+model Opportunity {
+  id           String          @id @default(uuid()) @db.Uuid
+  companyId    String          @db.Uuid
+  title        String
+  description  String
+  type         OpportunityType
+  location     String?
+  salary       String?
+  deadline     DateTime?
+  isActive     Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  applications Application[]
+  company      Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+model Application {
+  id            String            @id @default(uuid()) @db.Uuid
+  studentId     String            @db.Uuid
+  opportunityId String            @db.Uuid
+  status        ApplicationStatus @default(PENDING)
+  coverLetter   String?
+  appliedAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  opportunity   Opportunity       @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+  student       User              @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, opportunityId])
+}
+
+enum Role {
+  STUDENT
+  COMPANY
+  ADMIN
+}
+
+enum OpportunityType {
+  INTERNSHIP
+  FULL_TIME
+  PART_TIME
+  REMOTE
+}
+
+enum ApplicationStatus {
+  PENDING
+  REVIEWING
+  SHORTLISTED
+  REJECTED
+  ACCEPTED
+}
