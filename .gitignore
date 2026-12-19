@@ -1,23 +1,7 @@
-
-# Dependencies
 node_modules/
-
-# Environment variables
+db.sqlite3
+media/
+__pycache__/
+*.pyc
 .env
-.env.*
-!.env.example
-
-# Build files
-dist/
-build/
-
-# Logs
-*.log
-npm-debug.log*
-
-# Operating system
-.DS_Store
-Thumbs.db
-
-# Prisma
-backend/src/generated/
+.venv/
