@@ -1,2 +1,0 @@
-Django>=5.2,<5.3
-# Phase 5 (MySQL): mysqlclient

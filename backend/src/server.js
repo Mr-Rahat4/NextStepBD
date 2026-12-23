@@ -6,7 +6,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
-const prisma = require("./config/prisma");
+const { prisma } = require("./config/prisma");
 const app = express();
 
 app.use(helmet());
